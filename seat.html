@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Bokking Tickets</title>
+</head>
+<style>
+    * {
+        padding: 0;
+        margin: 0;
+    }
+
+    body,
+    html {
+        /* Needed for the pseudo-element */
+        margin: 0;
+        font-family: sans-serif;
+        padding: 0;
+        box-sizing: border-box;
+        overflow-x: hidden;
+    }
+
+    .bgimage {
+        position: relative;
+        width: 100%;
+
+        overflow: hidden;
+        min-height: 130vh;
+    }
+
+    /* Blurred background layer */
+    .bgimage::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("https://st4.depositphotos.com/12985848/24478/i/450/depositphotos_244783338-stock-photo-top-view-globe-plane-models.jpg");
+        background-repeat: no-repeat;
+        background-size: cover;
+        filter: blur(8px);
+        z-index: -2;
+    }
+
+    /* <!-- header section --> */
+    .header {
+        height: 100px;
+        padding: 40px 0px 0px 0px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* p section */
+    p {
+        color: rgb(232, 235, 242);
+        font-size: 50px;
+        animation: move 2s ease-in-out 0s infinite alternate;
+    }
+
+    /* p section */
+    @keyframes move {
+        from {
+            transform: translateX(0);
+        }
+
+        to {
+            transform: translateX(100px);
+        }
+    }
+
+    /* box section */
+    .boxes {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        padding: 30px;
+    }
+
+    .box {
+        border: 2px solid rgb(253, 248, 248);
+        width: 250px;
+        height: 500px;
+        border-radius: 20px;
+
+    }
+
+    /* box1 section */
+    /* .box1 {
+        border: 2px solid rgb(255, 254, 254);
+        width: 250px;
+        height: 500px;
+        border-radius: 20px;
+    } */
+
+    .low p1 {
+        font-size: 15px;
+        position: relative;
+        color: rgb(255, 249, 249);
+        left: 20px;
+        top: 20px;
+    }
+
+    .image1 img {
+        height: 50px;
+        width: 70px;
+        position: relative;
+        left: 160px;
+    }
+
+    .seat1 {
+        border: 2px solid;
+        color: white;
+        border-radius: 10px;
+        width: 28px;
+        height: 53px;
+    }
+
+    .seat2 {
+        border: 2px solid;
+        color: white;
+        border-radius: 10px;
+        width: 28px;
+        height: 53px;
+    }
+
+
+    .seat3 {
+        border: 2px solid;
+        color: white;
+        border-radius: 10px;
+        width: 28px;
+        height: 53px;
+    }
+
+
+    .seat4 {
+        border: 2px solid;
+        color: white;
+        border-radius: 10px;
+        width: 28px;
+        height: 53px;
+    }
+
+    .seat5 {
+        border: 2px solid;
+        color: white;
+        border-radius: 10px;
+        width: 28px;
+        height: 53px;
+    }
+
+    /* seat horizontal */
+    .seat1h {
+        border: 2px solid;
+        color: white;
+        border-radius: 10px;
+        width: 28px;
+        height: 53px;
+    }
+
+    .seat2h {
+        border: 2px solid;
+        color: white;
+        border-radius: 10px;
+        width: 28px;
+        height: 53px;
+    }
+
+    .seat3h {
+        border: 2px solid;
+        color: white;
+        border-radius: 10px;
+        width: 28px;
+        height: 53px;
+    }
+
+    .seat4h {
+        border: 2px solid;
+        color: white;
+        border-radius: 10px;
+        width: 28px;
+        height: 53px;
+    }
+
+    .seat5h {
+        border: 2px solid;
+        color: white;
+        border-radius: 10px;
+        width: 28px;
+        height: 53px;
+    }
+
+    .s1 {
+        border: 2px solid;
+        color: white;
+        border-radius: 10px;
+        width: 28px;
+        height: 53px;
+    }
+
+    .s2 {
+        border: 2px solid;
+        color: white;
+        border-radius: 10px;
+        width: 28px;
+        height: 53px;
+    }
+
+    .s3 {
+        border: 2px solid;
+        color: white;
+        border-radius: 10px;
+        width: 28px;
+        height: 53px;
+    }
+
+    .s4 {
+        border: 2px solid;
+        color: white;
+        border-radius: 10px;
+        width: 28px;
+        height: 53px;
+    }
+
+    .s5 {
+        border: 2px solid;
+        color: white;
+        border-radius: 10px;
+        width: 28px;
+        height: 53px;
+    }
+
+    .seat_boxes {
+        display: flex;
+        gap: 16px;
+        padding: 25px 20px;
+        justify-content: space-between;
+    }
+
+    .seat_column2 {
+        margin-left: 72px;
+    }
+
+    .seat_column1,
+    .seat_column2,
+    .seat_column3 {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+
+    .totalcal {
+        display: flex;
+        /* To show the content in same line */
+        justify-content: center;
+        /* To align the elements center horizentally */
+        margin-bottom: 40px;
+
+    }
+
+    .totalcal p2 {
+        font-size: 30px;
+        color: white;
+        color: black;
+        text-align: center;
+        margin-top: 20px;
+
+    }
+
+    .totalcal p2 label {
+        margin-right: 10px;
+
+    }
+
+    .totalcal input {
+        border-radius: 20px;
+        width: 200px;
+        height: 30px;
+        position: relative;
+        top: -4px;
+        text-align: center;
+        font-size: 16px;
+        line-height: 20px;
+        color: #000;
+    }
+
+    /* cta styles */
+
+    .button_cta {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-bottom: 60px;
+    }
+
+
+    .buttonsu button {
+        border-radius: 20px;
+        width: 170px;
+        height: 50px;
+    }
+
+    .buttonsu1 button {
+        border-radius: 20px;
+        width: 170px;
+        height: 50px;
+    }
+
+
+    /* Mobile Resposive */
+    @media only screen and (max-width:768px) {}
+
+    @media only screen and (max-width:580px) {
+        .header {
+            height: 50px;
+        }
+
+        p {
+            color: #fff;
+            font-size: 26px;
+            animation: move 2s ease-in-out 0s infinite alternate;
+        }
+    }
+</style>
+
+<body>
+    <!-- main section -->
+    <div class="bgimage">
+        <!-- header section -->
+        <div class="header">
+            <p>ONLINE BUS SEAT BOOKING</p>
+        </div>
+        <div class="boxes">
+            <div class="box">
+                <!-- lower deck -->
+                <div class="low">
+                    <p1>Lower deck</p1>
+                </div>
+                <!-- image -->
+                <div class="image1">
+                    <img
+                        src="data:image/jpeg;base64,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">
+                </div>
+                <div class="seat_boxes">
+                    <div class="seat_column1">
+                        <!-- seat1 -->
+                        <div class="seat1" onclick="backgroundchange(this,500) "></div>
+                        <!-- seat2 -->
+                        <div class="seat2" onclick="backgroundchange(this,500)"></div>
+                        <!-- seat3 -->
+                        <div class="seat3" onclick="backgroundchange(this,500)  "></div>
+                        <!-- seat4 -->
+                        <div class="seat4" onclick="backgroundchange(this,500)"></div>
+                        <!-- seat5 -->
+                        <div class="seat5" onclick="backgroundchange(this,500) "></div>
+                    </div>
+
+                    <div class="seat_column2">
+                        <!-- seat1 horizonatal -->
+                        <div class="seat1h" onclick="backgroundchange(this,500)"></div>
+                        <!-- seat2 horizonatal -->
+                        <div class="seat2h" onclick="backgroundchange(this,500)"></div>
+                        <!-- seat3 horizonatal -->
+                        <div class="seat3h" onclick="backgroundchange(this,500)"></div>
+                        <!-- seat4 horizonatal -->
+                        <div class="seat4h" onclick="backgroundchange(this,500)"></div>
+                        <!-- seat5 horizonatal -->
+                        <div class="seat5h" onclick="backgroundchange(this,500)"></div>
+                    </div>
+
+                    <div class="seat_column3">
+                        <!-- seat last col -->
+                        <div class="s1" onclick="backgroundchange(this,450)"></div>
+                        <div class="s2" onclick="backgroundchange(this,450)"></div>
+                        <div class="s3" onclick="backgroundchange(this,450)"></div>
+                        <div class="s4" onclick="backgroundchange(this,450)"></div>
+                        <div class="s5" onclick="backgroundchange(this,450)"></div>
+                    </div>
+                </div>
+
+            </div>
+
+
+        </div>
+        <!-- total -->
+        <div class="totalcal">
+            <p2>
+                <label>Total Seat Price:</label>
+                <input type="text" id="totalPrice" readonly>
+            </p2>
+        </div>
+        <div class="button_cta">
+            <div class="buttonsu">
+                <button type="button" onclick="butfun()">Submit</button>
+            </div>
+            <div class="buttonsu1">
+                <button type="button" onclick="butbackfun()">Back</button>
+            </div>
+        </div>
+
+    </div>
+
+    </div>
+
+    <!-- main section end -->
+    <script>
+        let totalPrice = 0; // keeps track of total
+
+        function backgroundchange(seat, price) {
+            if (seat.style.backgroundColor === "lightgreen") {
+                seat.style.backgroundColor = ""; // unclick
+                totalPrice -= price; // subtract price
+            } else {
+                seat.style.backgroundColor = "lightgreen"; // click
+                totalPrice += price; // add price
+            }
+
+            // Update input box
+            document.getElementById("totalPrice").value = totalPrice;
+        }
+        function butfun() {
+            window.location.href = "payment.html"
+        }
+        function butbackfun() {
+            window.location.href = "home.html"
+        }
+    </script>
+
+</body>
+
+</html>

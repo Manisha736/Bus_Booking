@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Website</title>
+</head>
+<style>
+    body,
+    html {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    * {
+        line-height: 100%;
+    }
+
+    .hero {
+        position: relative;
+        min-height: 100vh;
+        overflow: hidden;
+    }
+
+    /* background image */
+    .hero-bg {
+        position: absolute;
+        inset: 0;
+        background-image: url(https://wallpapershome.com/images/pages/pic_h/6143.jpg);
+        background-size: cover;
+        background-repeat: no-repeat;
+        filter: blur(4px);
+        z-index: -1;
+    }
+
+    /* sticky header */
+    .header_wrapper {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .header {
+        height: 80px;
+        max-width: 1200px;
+        margin: 20px auto 0;
+        background-color: rgb(249, 248, 248);
+        border-radius: 30px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 0 20px;
+    }
+
+    .header p {
+        font-size: 18px;
+        line-height: 22px;
+        font-weight: bold;
+    }
+
+    .header img {
+        width: 120px;
+    }
+
+    .outheading {
+        text-align: center;
+        margin-top: 120px;
+    }
+
+    .outheading p {
+        font-size: 50px;
+        line-height: 58px;
+    }
+
+
+
+    @keyframes zoomIn {
+        from {
+            transform: scale(0.5);
+            opacity: 0;
+        }
+
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    .but {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .but button {
+        border-radius: 30px;
+        margin-left: 20px;
+        width: 300px;
+        position: relative;
+        height: 40px;
+
+    }
+
+    .content {
+        padding: 4%;
+    }
+
+    .pag {
+        padding-bottom: 25px;
+    }
+
+    .pag h1 {
+        font-size: 30px;
+        font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        animation: slideInLeft 1.8s ease forwards;
+        text-align: center;
+        padding-bottom: 20px;
+        letter-spacing: 4px;
+    }
+
+    .pag p {
+        font-size: 16px;
+        line-height: 22px;
+        text-align: center;
+    }
+
+    .service h1 {
+        font-size: 30px;
+        font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        text-align: center;
+        padding-bottom: 20px;
+        letter-spacing: 4px;
+
+    }
+
+    .service p {
+        font-size: 16px;
+        line-height: 22px;
+        text-align: center;
+    }
+
+    .foot footer {
+        background-color: black;
+        color: white;
+        width: 100%;
+        height: 40px;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    @keyframes slideInLeft {
+        from {
+            transform: translateX(-150px) scale(0.8);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateX(0) scale(1);
+            opacity: 1;
+        }
+    }
+
+    /* Mobile responsive */
+    @media only screen and (max-width: 768px) {
+        .header {
+            margin: 20px;
+        }
+
+        .outheading p {
+            font-size: 38px;
+            line-height: 46px;
+        }
+        .content{
+            padding: 4% 8%;
+        }
+
+    }
+</style>
+
+<body>
+    <div class="mainpage_outer">
+        <div class="hero">
+            <div class="hero-bg"></div>
+
+            <div class="header_wrapper">
+                <div class="header">
+                    <img
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaoJU9vwKt1DfF0pDwSakz9HajyEwkKUyG_Q&s">
+                    <p onclick="ticket()">Bus tickets</p>
+                </div>
+            </div>
+
+            <div class="outheading">
+                <p>Online Bus Booking Website</p>
+            </div>
+
+            <div class="but">
+                <button onclick="busfunction()">Search Bus</button>
+            </div>
+        </div>
+        <div class="content">
+            <div class="pag">
+                <h1>About</h1>
+                <p>RedBus is India’s leading online bus ticket booking platform, providing a convenient
+                    and reliable way for travelers to book bus tickets across thousands of routes. Founded with the
+                    aim of simplifying bus travel, RedBus connects passengers with a wide network of bus operators,
+                    offering multiple options for routes, timings, seat types, and prices.
+                    With an easy-to-use website and mobile application, RedBus allows users to search, compare, and book bus tickets in just a few clicks. The platform ensures secure online payments, real-time seat availability, and instant booking confirmations. RedBus also offers features such as live bus tracking, customer
+                    support, and flexible cancellation options to enhance the travel experience.</p>
+            </div>
+            <div class="service">
+                <h1>Services</h1>
+
+                <p>An online booking website provides services that allow users to
+                    conveniently search, reserve, and manage bookings through the internet. It enables users
+                    to check availability of services such as tickets, seats, rooms, or appointments in real time and
+                    make reservations instantly. The website offers secure online payment options including debit cards,
+                    credit cards, UPI, net banking, and digital wallets. After successful booking, users receive confirmation
+                    details through email or SMS. Online booking websites also provide features for user registration and login,
+                    allowing customers to view booking history, modify or cancel reservations, and receive refunds
+                    according to the policy. Overall, these services save time, reduce manual effort, and make the booking process fast, reliable, and user-friendly.</p>
+            </div>
+        </div>
+        <div class="foot">
+            <footer>@2026 online booking website</footer>
+        </div>
+
+    </div>
+    <script>
+        function ticket() {
+            window.location.href = "bus.html";
+
+        }
+
+        function busfunction() {
+            window.location.href = "bus.html"
+        }
+    </script>
+</body>
+
+</html>

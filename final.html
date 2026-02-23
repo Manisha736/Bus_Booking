@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Completed</title>
+    <style>
+        /* Full-screen center container */
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #4caf50, #81c784);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px 60px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .container h1 {
+            color: #4caf50;
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .container p {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .container button {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .container button:hover {
+            background: #388e3c;
+        }
+
+        .checkmark {
+            font-size: 80px;
+            color: #4caf50;
+            margin-bottom: 20px;
+        }
+
+        @media only screen and (max-width: 480px) {
+            .container {
+                margin: 8%;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="checkmark">&#10004;</div> <!-- Green check mark -->
+        <h1>Payment Successful!</h1>
+        <p>Thank you! Your payment has been completed successfully.</p>
+        <button onclick="goToHome()">Go to Home</button>
+    </div>
+
+    <script>
+        function goToHome() {
+            window.location.href = "home.html";
+        }
+    </script>
+
+</body>
+
+</html>

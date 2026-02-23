@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Selection</title>
+    <style>
+        /* Reset default */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f6d365, #fda085);
+            height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            height: 80px;
+            background: linear-gradient(90deg, #6a11cb, #2575fc);
+            border-radius: 0 0 50px 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .navbar p {
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .navbar p:hover {
+            color: #ffeb3b;
+            transform: scale(1.1);
+        }
+
+        /* Bus Selection Box */
+        .buses {
+            background: rgba(255, 255, 255, 0.9);
+            width: 400px;
+            margin: 80px auto;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .buses h1 {
+            color: #6a11cb;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .buses label {
+            display: block;
+            text-align: left;
+            margin: 10px 0 5px 0;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .buses input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 12px;
+            border: 1px solid #ccc;
+            margin-bottom: 20px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .buses input:focus {
+            border-color: #6a11cb;
+            box-shadow: 0 0 8px rgba(106,17,203,0.5);
+        }
+
+        .buses button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #6a11cb, #2575fc);
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .buses button:hover {
+            background: linear-gradient(90deg, #2575fc, #6a11cb);
+            transform: scale(1.05);
+        }
+
+        /* Responsive */
+        @media screen and (max-width: 500px){
+            .buses {
+                width: 90%;
+                margin: 40px auto;
+                padding: 30px;
+            }
+
+            .navbar {
+                flex-direction: column;
+                height: auto;
+                padding: 20px;
+                border-radius: 0;
+            }
+
+            .navbar p {
+                margin: 5px 0;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <p onclick="homefunc()">Home</p>
+        <p onclick="confunc()">Contact</p>
+    </div>
+
+    <!-- Bus Selection Box -->
+    <div class="buses">
+        <h1>Select Your Route</h1>
+        <label for="from">From</label>
+        <input type="text" id="from" placeholder="Enter starting location">
+        <label for="to">To</label>
+        <input type="text" id="to" placeholder="Enter destination">
+        <button type="button" onclick="butfunction()">Submit</button>
+    </div>
+
+    <script>
+        function homefunc(){
+            window.location.href="home.html";
+        }
+
+        function confunc(){
+            window.location.href="contact.html";
+        }
+
+        function butfunction(){
+            window.location.href="seat.html";
+        }
+    </script>
+
+</body>
+</html>

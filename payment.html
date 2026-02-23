@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Page</title>
+</head>
+<style>
+    .backcolor {
+        background-image: url(https://www.chetu.com/img/payments/payments-main/sliderbg/payments-banner-1.jpg);
+        background-repeat: no-repeat;
+        background-size: cover;
+        height: 600px;
+    }
+
+    .heading {
+        font-size: 50px;
+        position: relative;
+        letter-spacing: 2px;
+        word-spacing: 5px;
+        color: rgb(25, 24, 24);
+        /* padding: top right bottom left; */
+        /* padding: -200px 0px 0px 260px ; */
+        position: absolute;
+        top: 70px;
+        left: 450px;
+        font-family: cursive;
+
+        animation: zoomIn 1.8s ease;
+    }
+
+    @keyframes zoomIn {
+        from {
+            transform: scale(0.5);
+            opacity: 0;
+        }
+
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    .innerbox {
+        width: 700px;
+        height: 400px;
+        position: absolute;
+        bottom: 10px;
+        left: 260px;
+
+        /* Glass effect */
+        background: linear-gradient(135deg,
+                rgba(255, 255, 255, 0.25),
+                rgba(255, 255, 255, 0.05));
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+
+        /* Soft glow */
+        box-shadow:
+            0 15px 40px rgba(190, 81, 245, 0.6),
+            inset 0 0 30px rgba(255, 255, 255, 0.2);
+
+        transition: all 0.4s ease;
+    }
+
+    /* .imgphone img {
+        height: 90px;
+        width: 120px;
+        position: absolute;
+        margin-top: -280px;
+        left: 400px;
+        border-radius: 90px;
+    } */
+
+    .imggoogle img {
+        height: 90px;
+        width: 120px;
+        position: absolute;
+        margin-top: -280px;
+        left: 570px;
+        border-radius: 90px;
+    }
+
+    .imgcards img {
+        height: 90px;
+        width: 120px;
+        position: absolute;
+        margin-top: -280px;
+        left: 750px;
+        border-radius: 90px;
+    }
+
+    .hedline {
+        position: absolute;
+        bottom: 300px;
+        left: 160px;
+        background: linear-gradient(90deg, #691a7a, #706c6c);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-size: 19px;
+        font-weight: bold;
+        animation: slideLeft 2.5s ease-out forwards;
+    }
+
+    @keyframes slideLeft {
+        from {
+            transform: translateX(-150px);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    .butsubmit button {
+        position: absolute;
+        top: 490px;
+        left: 500px;
+        width: 200px;
+        border-radius: 30px;
+        height: 50px;
+
+    }
+
+
+    /* phone pay */
+    #overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: none;
+        z-index: 1000;
+    }
+
+    #paymentModal {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+
+        background: white;
+        padding: 25px;
+        width: 320px;
+        border-radius: 15px;
+        text-align: center;
+
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+        display: none;
+        z-index: 1001;
+    }
+
+    #paymentModal h2 {
+        margin-bottom: 15px;
+    }
+
+    #paymentModal input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        outline: none;
+    }
+
+    .btns {
+        margin-top: 15px;
+    }
+
+    .btns button {
+        padding: 8px 20px;
+        margin: 5px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        background: #673ab7;
+        color: white;
+    }
+
+    .imgphone img {
+        height: 90px;
+        width: 120px;
+        position: absolute;
+        margin-top: -280px;
+        left: 400px;
+        border-radius: 90px;
+    }
+
+    /* google pay */
+
+    #overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: none;
+        z-index: 1000;
+    }
+
+    #paymentModal {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+
+        background: white;
+        padding: 25px;
+        width: 320px;
+        border-radius: 15px;
+        text-align: center;
+
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+        display: none;
+        z-index: 1001;
+    }
+
+    #paymentModal h2 {
+        margin-bottom: 15px;
+    }
+
+    #paymentModal input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        outline: none;
+    }
+
+    .btns {
+        margin-top: 15px;
+    }
+
+    .btns button {
+        padding: 8px 20px;
+        margin: 5px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        background: #673ab7;
+        color: white;
+    }
+
+    /* cards */
+    /* Background overlay */
+    #overlay1 {
+        position: fixed;
+        inset: 0;
+        /* top:0 right:0 bottom:0 left:0 */
+        background: rgba(0, 0, 0, 0.6);
+        display: none;
+        z-index: 1000;
+    }
+
+    /* Payment modal box */
+    #paymentModal1 {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+
+        width: 320px;
+        padding: 25px;
+        background: white;
+        border-radius: 15px;
+        text-align: center;
+
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        display: none;
+        z-index: 1001;
+    }
+
+    /* Inputs */
+    #paymentModal1 input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        outline: none;
+    }
+
+    /* Buttons */
+    .btns {
+        margin-top: 15px;
+    }
+
+    .btns button {
+        padding: 8px 18px;
+        margin: 5px;
+        border: none;
+        border-radius: 8px;
+        background: #1a73e8;
+        color: white;
+        cursor: pointer;
+    }
+
+    .btns button:hover {
+        background: #155ec0;
+    }
+
+    /* Card image */
+    .imgcards img {
+        width: 70px;
+        cursor: pointer;
+    }
+</style>
+<body>
+    <div class="backcolor">
+        <div class="heading"> Payment Page</div>
+        <div class="innerbox">
+            <div class="hedline">
+                <h1>Choose the Payment Mode</h1>
+            </div>
+
+        </div>
+    </div>
+    <div class="phonepay">
+        <!-- <div class="imgphone">
+            <img
+                src="data:image/png;base64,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"
+                onclick="phonepay()">
+        </div> -->
+        <!-- Overlay -->
+        <div id="overlay"></div>
+
+        <!-- Modal -->
+        <div id="paymentModal">
+            <h2>PhonePe Payment</h2>
+
+            <input type="tel" id="mobile" placeholder="Enter Mobile Number" maxlength="10">
+            <input type="password" id="pin" placeholder="Enter PIN" maxlength="6">
+
+            <div class="btns">
+                <button onclick="submitUPIPay()">OK</button>
+                <button onclick="closeModal()">Cancel</button>
+            </div>
+        </div>
+
+        <!-- Image -->
+        <div class="imgphone">
+            <img src="data:image/png;base64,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"
+                onclick="openModal()">
+        </div>
+        <!-- ***************************************************************************************************** -->
+        <!-- google pay -->
+        <!-- Overlay -->
+        <div id="overlay"></div>
+
+        <!-- Modal -->
+        <div id="paymentModal">
+            <h2>Google Pay Payment</h2>
+
+            <input type="tel" id="mobile" placeholder="Enter Mobile Number" maxlength="10">
+            <input type="password" id="pin" placeholder="Enter PIN" maxlength="6">
+
+            <div class="btns">
+                <button onclick="submitUPIPay()">OK</button>
+                <button onclick="closeModal()">Cancel</button>
+            </div>
+        </div>
+        <div class="imggoogle">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdWURkjlx7vqF-MfWCuvo13e8kG1ZplSvUfg&s"
+                onclick="openModal()">
+        </div>
+        <!-- ***************************************************************************************************** -->
+        <!-- cards payments -->
+        <!-- Overlay -->
+        <div id="overlay1"></div>
+
+        <div id="paymentModal1">
+            <h2>Google Pay Payment</h2>
+
+            <input type="tel" id="card" placeholder="Enter Card Number" maxlength="16">
+            <input type="tel" id="cvv" placeholder="Enter CVV Number" maxlength="3">
+            <input type="text" id="expiry" placeholder="Enter Expiry (MM/YY)" maxlength="5">
+
+            <div class="btns">
+                <button onclick="submitCardPay()">OK</button>
+                <button onclick="closeModall()">Cancel</button>
+            </div>
+        </div>
+
+        <div class="imgcards">
+            <img src="https://www.freeiconspng.com/thumbs/credit-card-icon-png/credit-cards-icon-11.png"
+                onclick="openCards()">
+        </div>
+
+
+    </div>
+    <div class="butsubmit">
+        <button type="button" onclick="seatfun()">Back to Seat selection</button>
+
+    </div>
+    <script>
+
+
+        function openModal() {
+            document.getElementById("overlay").style.display = "block";
+            document.getElementById("paymentModal").style.display = "block";
+        }
+
+        function closeModal() {
+            document.getElementById("overlay").style.display = "none";
+            document.getElementById("paymentModal").style.display = "none";
+        }
+
+        function submitUPIPay() {
+            let mobile = document.getElementById("mobile").value;
+            let pin = document.getElementById("pin").value;
+
+            if (mobile === "" || mobile.length !== 10 || isNaN(mobile)) {
+                alert("Enter valid 10-digit mobile number");
+                return;
+            }
+
+            if (pin === "" || pin.length < 4) {
+                alert("Enter valid PIN");
+                return;
+            }
+
+            window.location.href = "final.html";
+        }
+
+        // cards
+
+
+        function openCards() {
+            document.getElementById("overlay1").style.display = "block";
+            document.getElementById("paymentModal1").style.display = "block";
+        }
+
+        function closeModall() {
+            document.getElementById("overlay1").style.display = "none";
+            document.getElementById("paymentModal1").style.display = "none";
+        }
+
+        function submitCardPay() {
+            let card = document.getElementById("card").value;
+            let cvv = document.getElementById("cvv").value;
+            let expiry = document.getElementById("expiry").value;
+
+            if (card.length !== 16 || isNaN(card)) {
+                alert("Enter valid 16-digit card number");
+                return;
+            }
+
+            if (cvv.length !== 3 || isNaN(cvv)) {
+                alert("Enter valid 3-digit CVV");
+                return;
+            }
+
+            if (expiry === "") {
+                alert("Enter expiry date");
+                return;
+            }
+
+            window.location.href = "final.html";
+        }
+    </script>
+</body>
+</html>
